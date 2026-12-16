@@ -65,7 +65,7 @@ def fetch_official_template(path: str) -> str:
 
 def import_templates(api: ZabbixAPI, catalog: dict[str, Any]) -> dict[str, int]:
     rules = {
-        "groups": {"createMissing": True, "updateExisting": True},
+        "template_groups": {"createMissing": True, "updateExisting": True},
         "templates": {"createMissing": True, "updateExisting": True},
         "templateLinkage": {"createMissing": True},
         "items": {"createMissing": True, "updateExisting": True},

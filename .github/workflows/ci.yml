@@ -53,6 +53,13 @@ jobs:
       - name: Start Zabbix and Grafana stack
         run: docker compose up -d --wait
 
+      - name: Import upstream templates and provision 30 hosts
+        run: python scripts/bootstrap_zabbix.py
+        env:
+          ZABBIX_API_URL: http://localhost:8080/api_jsonrpc.php
+          ZABBIX_API_USER: Admin
+          ZABBIX_API_PASSWORD: zabbix
+
       - name: Smoke-test Zabbix API and Grafana provisioning
         run: python scripts/smoke_test.py
         env:

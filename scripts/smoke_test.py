@@ -7,8 +7,13 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
 
 ZABBIX_API_URL = os.getenv("ZABBIX_API_URL", "http://localhost:8080/api_jsonrpc.php")
 GRAFANA_URL = os.getenv("GRAFANA_URL", "http://localhost:3000")
@@ -65,10 +70,59 @@ def check_datasource() -> None:
         raise RuntimeError(f"Zabbix datasource not provisioned: {body}")
 
 
+def check_inventory() -> None:
+    inventory = yaml.safe_load((ROOT / "inventory" / "hosts.yaml").read_text(encoding="utf-8"))
+    login_status, login_body = request_json(ZABBIX_API_URL, {
+        "jsonrpc": "2.0", "method": "user.login",
+        "params": {
+            "username": os.getenv("ZABBIX_API_USER", "Admin"),
+            "password": os.getenv("ZABBIX_API_PASSWORD", "zabbix"),
+        },
+        "id": 2,
+    })
+    token = login_body.get("result")
+    if login_status != 200 or not token:
+        raise RuntimeError(f"Could not authenticate to Zabbix API: {login_body}")
+
+    request = Request(
+        ZABBIX_API_URL,
+        data=json.dumps({
+            "jsonrpc": "2.0", "method": "host.get",
+            "params": {"output": ["host"], "selectParentTemplates": ["host"]},
+            "id": 3,
+        }).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json-rpc",
+            "Authorization": "Bearer " + token,
+        },
+    )
+    with urlopen(request, timeout=20) as response:
+        result = json.loads(response.read().decode("utf-8")).get("result", [])
+
+    actual = {row["host"]: {item["host"] for item in row.get("parentTemplates", [])} for row in result}
+    expected_hosts = {host["host"]: host for host in inventory["hosts"]}
+    missing = sorted(set(expected_hosts) - set(actual))
+    if missing:
+        raise RuntimeError(f"Missing inventory hosts: {missing}")
+    for host_name, expected in expected_hosts.items():
+        linked = actual[host_name]
+        if inventory["baseline_template"] not in linked:
+            raise RuntimeError(f"{host_name} is missing the Linux baseline template.")
+        app_template = expected.get("application_template")
+        if app_template and app_template not in linked:
+            raise RuntimeError(f"{host_name} is missing application template {app_template}.")
+    app_count = sum(1 for host in expected_hosts.values() if host.get("application_template"))
+    os_only_count = len(expected_hosts) - app_count
+    if (len(expected_hosts), app_count, os_only_count) != (30, 20, 10):
+        raise RuntimeError("Inventory totals changed; expected 30 hosts, 20 application hosts and 10 OS-only hosts.")
+    print("PASS: all 30 hosts are registered with Linux baseline; 20 also have their application template.")
+
+
 def main() -> int:
     wait_for("Zabbix 8.0 API", check_zabbix)
     wait_for("Grafana health", check_grafana_health)
     wait_for("Grafana Zabbix datasource", check_datasource)
+    wait_for("30-host Zabbix inventory", check_inventory, attempts=3)
     return 0
 
 
