@@ -26,6 +26,24 @@ jobs:
       - name: Install test dependencies
         run: pip install -r requirements.txt
 
+      - name: Create isolated CI environment
+        run: |
+          cat > .env <<'EOF'
+          POSTGRES_USER=zabbix
+          POSTGRES_PASSWORD=ci-postgres-password
+          POSTGRES_DB=zabbix
+          ZABBIX_API_USER=Admin
+          ZABBIX_API_PASSWORD=zabbix
+          GRAFANA_ADMIN_USER=admin
+          GRAFANA_ADMIN_PASSWORD=ci-grafana-password
+          ZABBIX_WEB_BIND=127.0.0.1
+          ZABBIX_WEB_PORT=8080
+          ZABBIX_TRAPPER_BIND=127.0.0.1
+          ZABBIX_TRAPPER_PORT=10051
+          GRAFANA_BIND=127.0.0.1
+          GRAFANA_PORT=3000
+          EOF
+
       - name: Validate Docker Compose configuration
         run: docker compose config --quiet
 
@@ -34,10 +52,6 @@ jobs:
 
       - name: Start Zabbix and Grafana stack
         run: docker compose up -d --wait
-        env:
-          POSTGRES_PASSWORD: ci-postgres-password
-          GRAFANA_ADMIN_PASSWORD: ci-grafana-password
-          ZABBIX_API_PASSWORD: zabbix
 
       - name: Smoke-test Zabbix API and Grafana provisioning
         run: python scripts/smoke_test.py
