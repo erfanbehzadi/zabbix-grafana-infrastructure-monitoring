@@ -1,0 +1,397 @@
+schema_version: 1
+description: 30-host demonstration inventory; replace .test DNS records before using real agents.
+baseline_template: Linux by Zabbix agent
+baseline_group: Infrastructure/Linux
+hosts:
+  - host: mysql-01
+    name: "mysql-01 (MYSQL)"
+    dns: mysql-01.lab.test
+    service: mysql
+    service_group: "Applications/MySQL"
+    application_template: "MySQL by Zabbix agent 2"
+    jmx_port: 0
+    macros:
+      - macro: "{$MYSQL.DSN}"
+        value: "tcp://localhost:3306"
+      - macro: "{$MYSQL.USER}"
+        value: "zbx_monitor"
+      - macro: "{$MYSQL.PASSWORD}"
+        secret_env: MYSQL_MONITOR_PASSWORD
+        secret: true
+  - host: mysql-02
+    name: "mysql-02 (MYSQL)"
+    dns: mysql-02.lab.test
+    service: mysql
+    service_group: "Applications/MySQL"
+    application_template: "MySQL by Zabbix agent 2"
+    jmx_port: 0
+    macros:
+      - macro: "{$MYSQL.DSN}"
+        value: "tcp://localhost:3306"
+      - macro: "{$MYSQL.USER}"
+        value: "zbx_monitor"
+      - macro: "{$MYSQL.PASSWORD}"
+        secret_env: MYSQL_MONITOR_PASSWORD
+        secret: true
+  - host: mysql-03
+    name: "mysql-03 (MYSQL)"
+    dns: mysql-03.lab.test
+    service: mysql
+    service_group: "Applications/MySQL"
+    application_template: "MySQL by Zabbix agent 2"
+    jmx_port: 0
+    macros:
+      - macro: "{$MYSQL.DSN}"
+        value: "tcp://localhost:3306"
+      - macro: "{$MYSQL.USER}"
+        value: "zbx_monitor"
+      - macro: "{$MYSQL.PASSWORD}"
+        secret_env: MYSQL_MONITOR_PASSWORD
+        secret: true
+  - host: postgresql-01
+    name: "postgresql-01 (POSTGRESQL)"
+    dns: postgresql-01.lab.test
+    service: postgresql
+    service_group: "Applications/PostgreSQL"
+    application_template: "PostgreSQL by Zabbix agent active"
+    jmx_port: 0
+    macros:
+      - macro: "{$PG.HOST}"
+        value: "localhost"
+      - macro: "{$PG.PORT}"
+        value: "5432"
+      - macro: "{$PG.USER}"
+        value: "zbx_monitor"
+      - macro: "{$PG.PASSWORD}"
+        secret_env: POSTGRES_MONITOR_PASSWORD
+        secret: true
+      - macro: "{$PG.DATABASE}"
+        value: "postgres"
+  - host: postgresql-02
+    name: "postgresql-02 (POSTGRESQL)"
+    dns: postgresql-02.lab.test
+    service: postgresql
+    service_group: "Applications/PostgreSQL"
+    application_template: "PostgreSQL by Zabbix agent active"
+    jmx_port: 0
+    macros:
+      - macro: "{$PG.HOST}"
+        value: "localhost"
+      - macro: "{$PG.PORT}"
+        value: "5432"
+      - macro: "{$PG.USER}"
+        value: "zbx_monitor"
+      - macro: "{$PG.PASSWORD}"
+        secret_env: POSTGRES_MONITOR_PASSWORD
+        secret: true
+      - macro: "{$PG.DATABASE}"
+        value: "postgres"
+  - host: postgresql-03
+    name: "postgresql-03 (POSTGRESQL)"
+    dns: postgresql-03.lab.test
+    service: postgresql
+    service_group: "Applications/PostgreSQL"
+    application_template: "PostgreSQL by Zabbix agent active"
+    jmx_port: 0
+    macros:
+      - macro: "{$PG.HOST}"
+        value: "localhost"
+      - macro: "{$PG.PORT}"
+        value: "5432"
+      - macro: "{$PG.USER}"
+        value: "zbx_monitor"
+      - macro: "{$PG.PASSWORD}"
+        secret_env: POSTGRES_MONITOR_PASSWORD
+        secret: true
+      - macro: "{$PG.DATABASE}"
+        value: "postgres"
+  - host: nginx-01
+    name: "nginx-01 (NGINX)"
+    dns: nginx-01.lab.test
+    service: nginx
+    service_group: "Applications/Nginx"
+    application_template: "Nginx by Zabbix agent"
+    jmx_port: 0
+    macros:
+      - macro: "{$NGINX.STUB_STATUS.HOST}"
+        value: "localhost"
+      - macro: "{$NGINX.STUB_STATUS.PORT}"
+        value: "80"
+      - macro: "{$NGINX.STUB_STATUS.PATH}"
+        value: "basic_status"
+  - host: nginx-02
+    name: "nginx-02 (NGINX)"
+    dns: nginx-02.lab.test
+    service: nginx
+    service_group: "Applications/Nginx"
+    application_template: "Nginx by Zabbix agent"
+    jmx_port: 0
+    macros:
+      - macro: "{$NGINX.STUB_STATUS.HOST}"
+        value: "localhost"
+      - macro: "{$NGINX.STUB_STATUS.PORT}"
+        value: "80"
+      - macro: "{$NGINX.STUB_STATUS.PATH}"
+        value: "basic_status"
+  - host: nginx-03
+    name: "nginx-03 (NGINX)"
+    dns: nginx-03.lab.test
+    service: nginx
+    service_group: "Applications/Nginx"
+    application_template: "Nginx by Zabbix agent"
+    jmx_port: 0
+    macros:
+      - macro: "{$NGINX.STUB_STATUS.HOST}"
+        value: "localhost"
+      - macro: "{$NGINX.STUB_STATUS.PORT}"
+        value: "80"
+      - macro: "{$NGINX.STUB_STATUS.PATH}"
+        value: "basic_status"
+  - host: apache-01
+    name: "apache-01 (APACHE)"
+    dns: apache-01.lab.test
+    service: apache
+    service_group: "Applications/Apache"
+    application_template: "Apache by Zabbix agent"
+    jmx_port: 0
+    macros:
+      - macro: "{$APACHE.STATUS.HOST}"
+        value: "127.0.0.1"
+      - macro: "{$APACHE.STATUS.PORT}"
+        value: "80"
+      - macro: "{$APACHE.STATUS.PATH}"
+        value: "server-status?auto"
+      - macro: "{$APACHE.STATUS.SCHEME}"
+        value: "http"
+  - host: apache-02
+    name: "apache-02 (APACHE)"
+    dns: apache-02.lab.test
+    service: apache
+    service_group: "Applications/Apache"
+    application_template: "Apache by Zabbix agent"
+    jmx_port: 0
+    macros:
+      - macro: "{$APACHE.STATUS.HOST}"
+        value: "127.0.0.1"
+      - macro: "{$APACHE.STATUS.PORT}"
+        value: "80"
+      - macro: "{$APACHE.STATUS.PATH}"
+        value: "server-status?auto"
+      - macro: "{$APACHE.STATUS.SCHEME}"
+        value: "http"
+  - host: apache-03
+    name: "apache-03 (APACHE)"
+    dns: apache-03.lab.test
+    service: apache
+    service_group: "Applications/Apache"
+    application_template: "Apache by Zabbix agent"
+    jmx_port: 0
+    macros:
+      - macro: "{$APACHE.STATUS.HOST}"
+        value: "127.0.0.1"
+      - macro: "{$APACHE.STATUS.PORT}"
+        value: "80"
+      - macro: "{$APACHE.STATUS.PATH}"
+        value: "server-status?auto"
+      - macro: "{$APACHE.STATUS.SCHEME}"
+        value: "http"
+  - host: redis-01
+    name: "redis-01 (REDIS)"
+    dns: redis-01.lab.test
+    service: redis
+    service_group: "Applications/Redis"
+    application_template: "Redis by Zabbix agent 2"
+    jmx_port: 0
+    macros:
+      - macro: "{$REDIS.CONN.URI}"
+        value: "tcp://localhost:6379"
+      - macro: "{$REDIS.PASSWORD}"
+        secret_env: REDIS_MONITOR_PASSWORD
+        secret: true
+  - host: redis-02
+    name: "redis-02 (REDIS)"
+    dns: redis-02.lab.test
+    service: redis
+    service_group: "Applications/Redis"
+    application_template: "Redis by Zabbix agent 2"
+    jmx_port: 0
+    macros:
+      - macro: "{$REDIS.CONN.URI}"
+        value: "tcp://localhost:6379"
+      - macro: "{$REDIS.PASSWORD}"
+        secret_env: REDIS_MONITOR_PASSWORD
+        secret: true
+  - host: mongodb-01
+    name: "mongodb-01 (MONGODB)"
+    dns: mongodb-01.lab.test
+    service: mongodb
+    service_group: "Applications/MongoDB"
+    application_template: "MongoDB node by Zabbix agent 2"
+    jmx_port: 0
+    macros:
+      - macro: "{$MONGODB.CONNSTRING}"
+        value: "tcp://localhost:27017"
+      - macro: "{$MONGODB.USER}"
+        value: "zbx_monitor"
+      - macro: "{$MONGODB.PASSWORD}"
+        secret_env: MONGODB_MONITOR_PASSWORD
+        secret: true
+  - host: mongodb-02
+    name: "mongodb-02 (MONGODB)"
+    dns: mongodb-02.lab.test
+    service: mongodb
+    service_group: "Applications/MongoDB"
+    application_template: "MongoDB node by Zabbix agent 2"
+    jmx_port: 0
+    macros:
+      - macro: "{$MONGODB.CONNSTRING}"
+        value: "tcp://localhost:27017"
+      - macro: "{$MONGODB.USER}"
+        value: "zbx_monitor"
+      - macro: "{$MONGODB.PASSWORD}"
+        secret_env: MONGODB_MONITOR_PASSWORD
+        secret: true
+  - host: rabbitmq-01
+    name: "rabbitmq-01 (RABBITMQ)"
+    dns: rabbitmq-01.lab.test
+    service: rabbitmq
+    service_group: "Applications/RabbitMQ"
+    application_template: "RabbitMQ cluster by HTTP"
+    jmx_port: 0
+    macros:
+      - macro: "{$RABBITMQ.API.CLUSTER_HOST}"
+        value: "localhost"
+      - macro: "{$RABBITMQ.API.PORT}"
+        value: "15672"
+      - macro: "{$RABBITMQ.API.SCHEME}"
+        value: "http"
+      - macro: "{$RABBITMQ.API.USER}"
+        value: "zbx_monitor"
+      - macro: "{$RABBITMQ.API.PASSWORD}"
+        secret_env: RABBITMQ_MONITOR_PASSWORD
+        secret: true
+  - host: rabbitmq-02
+    name: "rabbitmq-02 (RABBITMQ)"
+    dns: rabbitmq-02.lab.test
+    service: rabbitmq
+    service_group: "Applications/RabbitMQ"
+    application_template: "RabbitMQ cluster by HTTP"
+    jmx_port: 0
+    macros:
+      - macro: "{$RABBITMQ.API.CLUSTER_HOST}"
+        value: "localhost"
+      - macro: "{$RABBITMQ.API.PORT}"
+        value: "15672"
+      - macro: "{$RABBITMQ.API.SCHEME}"
+        value: "http"
+      - macro: "{$RABBITMQ.API.USER}"
+        value: "zbx_monitor"
+      - macro: "{$RABBITMQ.API.PASSWORD}"
+        secret_env: RABBITMQ_MONITOR_PASSWORD
+        secret: true
+  - host: java-01
+    name: "java-01 (JAVA)"
+    dns: java-01.lab.test
+    service: java
+    service_group: "Applications/Java-JMX"
+    application_template: "Generic Java JMX"
+    jmx_port: 12345
+    macros:
+      - macro: "{$JMX.USER}"
+        value: ""
+      - macro: "{$JMX.PASSWORD}"
+        secret_env: JAVA_JMX_PASSWORD
+        secret: true
+  - host: java-02
+    name: "java-02 (JAVA)"
+    dns: java-02.lab.test
+    service: java
+    service_group: "Applications/Java-JMX"
+    application_template: "Generic Java JMX"
+    jmx_port: 12345
+    macros:
+      - macro: "{$JMX.USER}"
+        value: ""
+      - macro: "{$JMX.PASSWORD}"
+        secret_env: JAVA_JMX_PASSWORD
+        secret: true
+  - host: linux-01
+    name: "linux-01 (Linux)"
+    dns: linux-01.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-02
+    name: "linux-02 (Linux)"
+    dns: linux-02.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-03
+    name: "linux-03 (Linux)"
+    dns: linux-03.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-04
+    name: "linux-04 (Linux)"
+    dns: linux-04.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-05
+    name: "linux-05 (Linux)"
+    dns: linux-05.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-06
+    name: "linux-06 (Linux)"
+    dns: linux-06.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-07
+    name: "linux-07 (Linux)"
+    dns: linux-07.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-08
+    name: "linux-08 (Linux)"
+    dns: linux-08.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-09
+    name: "linux-09 (Linux)"
+    dns: linux-09.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []
+  - host: linux-10
+    name: "linux-10 (Linux)"
+    dns: linux-10.lab.test
+    service: linux-only
+    service_group: ""
+    application_template: ""
+    jmx_port: 0
+    macros: []

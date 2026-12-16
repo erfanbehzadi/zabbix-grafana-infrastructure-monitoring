@@ -1,0 +1,56 @@
+name: Zabbix and Grafana CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install test dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+
+      - name: Validate inventory, official template catalog and dashboards
+        run: pytest -q
+
+      - name: Start Zabbix and Grafana stack
+        run: docker compose up -d --wait
+        env:
+          POSTGRES_PASSWORD: ci-postgres-password
+          GRAFANA_ADMIN_PASSWORD: ci-grafana-password
+          ZABBIX_API_PASSWORD: zabbix
+
+      - name: Smoke-test Zabbix API and Grafana provisioning
+        run: python scripts/smoke_test.py
+        env:
+          ZABBIX_API_URL: http://localhost:8080/api_jsonrpc.php
+          GRAFANA_URL: http://localhost:3000
+          GRAFANA_ADMIN_USER: admin
+          GRAFANA_ADMIN_PASSWORD: ci-grafana-password
+
+      - name: Collect service logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v

@@ -1,0 +1,52 @@
+{
+  "zabbix_version": "8.0",
+  "upstream_repository": "https://github.com/zabbix/zabbix",
+  "upstream_ref": "release/8.0",
+  "templates": [
+    {
+      "name": "Linux by Zabbix agent",
+      "path": "templates/os/linux/template_os_linux.yaml",
+      "role": "baseline"
+    },
+    {
+      "name": "MySQL by Zabbix agent 2",
+      "path": "templates/db/mysql_agent2/template_db_mysql_agent2.yaml",
+      "role": "application"
+    },
+    {
+      "name": "PostgreSQL by Zabbix agent active",
+      "path": "templates/db/postgresql_agent_active/template_db_postgresql_agent_active.yaml",
+      "role": "application"
+    },
+    {
+      "name": "Nginx by Zabbix agent",
+      "path": "templates/app/nginx_agent/template_app_nginx_agent.yaml",
+      "role": "application"
+    },
+    {
+      "name": "Apache by Zabbix agent",
+      "path": "templates/app/apache_agent/template_app_apache_agent.yaml",
+      "role": "application"
+    },
+    {
+      "name": "Redis by Zabbix agent 2",
+      "path": "templates/db/redis/template_db_redis.yaml",
+      "role": "application"
+    },
+    {
+      "name": "MongoDB node by Zabbix agent 2",
+      "path": "templates/db/mongodb/template_db_mongodb.yaml",
+      "role": "application"
+    },
+    {
+      "name": "RabbitMQ cluster by HTTP",
+      "path": "templates/app/rabbitmq_http/template_app_rabbitmq_http.yaml",
+      "role": "application"
+    },
+    {
+      "name": "Generic Java JMX",
+      "path": "templates/app/generic_java_jmx/template_app_generic_java_jmx.yaml",
+      "role": "application"
+    }
+  ]
+}
