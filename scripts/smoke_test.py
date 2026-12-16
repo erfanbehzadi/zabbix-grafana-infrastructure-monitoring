@@ -40,7 +40,7 @@ def wait_for(label: str, check, attempts: int = 36) -> None:
             check()
             print(f"PASS: {label}")
             return
-        except (OSError, ValueError, HTTPError, URLError, TimeoutError) as exc:
+        except (OSError, ValueError, HTTPError, URLError, TimeoutError, RuntimeError) as exc:
             last_error = exc
             print(f"Waiting for {label} ({attempt}/{attempts}): {exc}")
             time.sleep(5)

@@ -177,14 +177,14 @@ def main() -> int:
         raise RuntimeError("This bootstrap is pinned to Zabbix template export version 8.0.")
 
     api = None
-    for attempt in range(1, 13):
+    for attempt in range(1, 25):
         try:
             api = ZabbixAPI(API_URL, API_USER, API_PASSWORD)
             break
-        except requests.RequestException as exc:
-            if attempt == 12:
+        except (requests.RequestException, RuntimeError) as exc:
+            if attempt == 24:
                 raise
-            print(f"Waiting for Zabbix API ({attempt}/12): {exc}")
+            print(f"Waiting for Zabbix API initialization ({attempt}/24): {exc}")
             time.sleep(5)
     if api is None:
         raise RuntimeError("Unable to connect to the Zabbix API.")
