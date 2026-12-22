@@ -22,11 +22,11 @@ A 30-host monitoring lab built with Zabbix 8.0 LTS and Grafana. Every host recei
 | Java applications | 2 | Linux metrics + generic Java JMX metrics |
 | **Total** | **30** | **30 infrastructure + 20 application integrations** |
 
-All application integrations use templates distributed by the official Zabbix 8.0 repository. PostgreSQL uses the official active-agent template for 8.0; it needs \`psql\`, \`pg_isready\`, and the template's UserParameter files on the monitored host. Java monitoring uses the official Generic Java JMX template and Zabbix Java Gateway.
+All application integrations use templates distributed by the official Zabbix 8.0 repository. PostgreSQL uses the official active-agent template for 8.0; it needs `psql`, `pg_isready`, and the template's UserParameter files on the monitored host. Java monitoring uses the official Generic Java JMX template and Zabbix Java Gateway.
 
 ## Architecture
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     subgraph HOSTS["30 Linux hosts"]
       direction LR
@@ -42,7 +42,7 @@ flowchart TB
     API --> GRAFANA["Grafana 13.3<br/>Zabbix data-source plugin"]
     GRAFANA --> D1["Infrastructure Overview"]
     GRAFANA --> D2["Application Overview"]
-\`\`\`
+```
 
 ## Dashboards
 
@@ -55,7 +55,7 @@ Panels query Zabbix items dynamically. Some service-specific panels remain empty
 
 ## Repository layout
 
-\`\`\`text
+```text
 .
 ├── compose.yaml
 ├── inventory/
@@ -74,7 +74,7 @@ Panels query Zabbix items dynamically. Some service-specific panels remain empty
 │       └── application-overview.json
 ├── tests/
 └── .github/workflows/ci.yml
-\`\`\`
+```
 
 ## Start the monitoring stack
 
@@ -82,27 +82,27 @@ Requirements: Docker Engine, Docker Compose v2, Python 3.11+.
 
 1. Copy the example environment file and replace the demo passwords.
 
-   \`\`\`bash
+   ```bash
    cp .env.example .env
-   \`\`\`
+   ```
 
 2. Start Zabbix, PostgreSQL, Java Gateway and Grafana.
 
-   \`\`\`bash
+   ```bash
    docker compose up -d
    docker compose ps
-   \`\`\`
+   ```
 
 3. Open the interfaces:
 
    - Zabbix: [http://localhost:8080](http://localhost:8080)
    - Grafana: [http://localhost:3000](http://localhost:3000)
 
-   The demo Zabbix login is \`Admin / zabbix\`; Grafana credentials are read from \`.env\`. Change the Zabbix administrator password in the UI and keep \`ZABBIX_API_PASSWORD\` aligned with it so Grafana can authenticate.
+   The demo Zabbix login is `Admin / zabbix`; Grafana credentials are read from `.env`. Change the Zabbix administrator password in the UI and keep `ZABBIX_API_PASSWORD` aligned with it so Grafana can authenticate.
 
 4. Install the bootstrap dependencies and load the official templates plus the 30-host inventory.
 
-   \`\`\`bash
+   ```bash
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt
@@ -110,28 +110,28 @@ Requirements: Docker Engine, Docker Compose v2, Python 3.11+.
    source .env
    set +a
    python scripts/bootstrap_zabbix.py
-   \`\`\`
+   ```
 
 The bootstrap is idempotent: it imports the selected upstream templates, creates the host groups, then creates or updates the 30 inventory hosts. All 30 hosts link **Linux by Zabbix agent**. Application hosts additionally link the template listed for their service.
 
 ## Connect real monitored hosts
 
-The inventory uses reserved \`.test\` DNS names. Replace these with actual DNS names or addresses before expecting live data. Install Zabbix Agent 2 on every Linux host and configure:
+The inventory uses reserved `.test` DNS names. Replace these with actual DNS names or addresses before expecting live data. Install Zabbix Agent 2 on every Linux host and configure:
 
-- \`Server\`: address of the Zabbix server for passive checks.
-- \`ServerActive\`: address of the Zabbix server for active checks.
-- \`Hostname\`: exact technical host value from \`inventory/hosts.yaml\`.
+- `Server`: address of the Zabbix server for passive checks.
+- `ServerActive`: address of the Zabbix server for active checks.
+- `Hostname`: exact technical host value from `inventory/hosts.yaml`.
 - Agent 2 plugins for MySQL, Redis and MongoDB where applicable.
-- Nginx \`stub_status\`, Apache \`mod_status\`, and RabbitMQ's management plugin where applicable.
-- For PostgreSQL, install \`psql\` and \`pg_isready\`, then deploy the official template's \`postgresql/\` UserParameter directory and \`template_db_postgresql.conf\` file.
-- For Java, enable JMX on the application and permit access from the Zabbix Java Gateway. The demo JMX port is \`12345\`.
+- Nginx `stub_status`, Apache `mod_status`, and RabbitMQ's management plugin where applicable.
+- For PostgreSQL, install `psql` and `pg_isready`, then deploy the official template's `postgresql/` UserParameter directory and `template_db_postgresql.conf` file.
+- For Java, enable JMX on the application and permit access from the Zabbix Java Gateway. The demo JMX port is `12345`.
 
-Application monitor credentials are supplied through environment variables in \`.env\`; they are not stored in the inventory. Give each monitoring account only the permissions required by its official template. The demo inventory reuses one credential per service type for simplicity; a real deployment should use unique credentials per instance or a secret manager.
+Application monitor credentials are supplied through environment variables in `.env`; they are not stored in the inventory. Give each monitoring account only the permissions required by its official template. The demo inventory reuses one credential per service type for simplicity; a real deployment should use unique credentials per instance or a secret manager.
 
 ## Network and security notes
 
-- The Compose stack binds the web interfaces and trapper port to \`127.0.0.1\` by default.
-- For remote agents, change \`ZABBIX_TRAPPER_BIND\` to the monitoring server's private interface address and allow TCP/10051 only from monitored networks. Configure passive-agent access to TCP/10050 accordingly.
+- The Compose stack binds the web interfaces and trapper port to `127.0.0.1` by default.
+- For remote agents, change `ZABBIX_TRAPPER_BIND` to the monitoring server's private interface address and allow TCP/10051 only from monitored networks. Configure passive-agent access to TCP/10050 accordingly.
 - Do not expose PostgreSQL to the public network.
 - Change all demo passwords, use TLS/PSK or certificates for agent communication, and create a dedicated read-only Zabbix user or API token for Grafana before production use.
 - The default Grafana datasource uses Zabbix API authentication; it does not need direct database access.
@@ -144,4 +144,4 @@ The workflow tests the monitoring control plane in CI. It does not claim to coll
 
 ## Official template sources
 
-All imported templates are downloaded from the official Zabbix \`release/8.0\` source tree at bootstrap time. See [templates/catalog.yaml](templates/catalog.yaml) for the exact template names and upstream paths.
+All imported templates are downloaded from the official Zabbix `release/8.0` source tree at bootstrap time. See [templates/catalog.yaml](templates/catalog.yaml) for the exact template names and upstream paths.
