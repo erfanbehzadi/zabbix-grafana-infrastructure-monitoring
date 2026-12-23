@@ -6,6 +6,11 @@ A 30-host monitoring lab built with Zabbix 8.0 LTS and Grafana. Every host recei
 ![Grafana](https://img.shields.io/badge/Grafana-13.3-orange?logo=grafana)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-blue?logo=docker)
 ![CI](https://github.com/erfanbehzadi/zabbix-grafana-infrastructure-monitoring/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
+**Quick navigation:** [Scope](#scope) · [Architecture](#architecture) · [Dashboards](#dashboards) · [Start the stack](#start-the-monitoring-stack) · [Connect real hosts](#connect-real-monitored-hosts) · [Validation](#validation)
+
+> **Demo scope:** The 30 inventory entries use reserved example hostnames. CI validates the monitoring control plane; it does not pretend to collect live metrics from those placeholder hosts. Connect reachable Linux systems to see real host data.
 
 ## Scope
 
