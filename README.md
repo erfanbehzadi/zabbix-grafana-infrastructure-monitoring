@@ -31,23 +31,7 @@ All application integrations use templates distributed by the official Zabbix 8.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph HOSTS["30 Linux hosts"]
-      direction LR
-      BASE["All 30 hosts<br/>Zabbix Agent 2<br/>Linux template"]
-      APPS["20 application hosts<br/>MySQL · PostgreSQL · Nginx<br/>Apache · Redis · MongoDB<br/>RabbitMQ · Java JMX"]
-    end
-
-    BASE --> SERVER["Zabbix Server 8.0 LTS"]
-    APPS --> SERVER
-    SERVER <--> DB[("PostgreSQL 17")]
-    SERVER <--> JGW["Zabbix Java Gateway"]
-    SERVER --> API["Zabbix API"]
-    API --> GRAFANA["Grafana 13.3<br/>Zabbix data-source plugin"]
-    GRAFANA --> D1["Infrastructure Overview"]
-    GRAFANA --> D2["Application Overview"]
-```
+![Zabbix and Grafana monitoring architecture](docs/images/architecture.svg)
 
 ## Dashboards
 
