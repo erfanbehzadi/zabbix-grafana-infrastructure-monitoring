@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">Zabbix and Grafana 30-host monitoring architecture</title>
+<desc id="desc">Thirty Linux hosts send infrastructure and application metrics to Zabbix Server. PostgreSQL stores monitoring data, Java Gateway handles JMX checks, and Grafana reads data through the Zabbix API to render two dashboards.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#14243a"/></linearGradient>
+  <linearGradient id="zbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8323c"/><stop offset="1" stop-color="#94212c"/></linearGradient>
+  <linearGradient id="grf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f28b34"/><stop offset="1" stop-color="#bd5c18"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#86a8ce"/></marker>
+  <style>
+    .h{font:700 29px Arial,sans-serif;fill:#f4f7fb}.sub{font:400 15px Arial,sans-serif;fill:#aebdd0}
+    .ct{font:700 19px Arial,sans-serif;fill:#f4f7fb}.st{font:400 14px Arial,sans-serif;fill:#c5d2e2}
+    .muted{font:400 12px Arial,sans-serif;fill:#8fa4bf}.tag{font:700 12px Arial,sans-serif;fill:#fff;letter-spacing:1px}
+    .line{stroke:#86a8ce;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#7187a4;stroke-width:2;fill:none;stroke-dasharray:7 7;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1200" height="680" rx="24" fill="url(#bg)"/>
+<text x="54" y="58" class="h">30-HOST INFRASTRUCTURE MONITORING</text>
+<text x="56" y="86" class="sub">Zabbix 8.0 LTS · Grafana 13.3 · Official Zabbix application templates</text>
+<rect x="54" y="126" width="320" height="430" rx="18" fill="#17283d" stroke="#38516e" stroke-width="2"/>
+<rect x="76" y="148" width="130" height="25" rx="12" fill="#245b86"/><text x="141" y="165" text-anchor="middle" class="tag">MONITORED FLEET</text>
+<text x="78" y="214" class="ct">30 Linux hosts</text>
+<text x="78" y="240" class="st">Zabbix Agent 2 · Linux baseline</text>
+<rect x="78" y="264" width="270" height="94" rx="12" fill="#203a55" stroke="#42627f"/>
+<text x="96" y="292" class="ct">10 infrastructure hosts</text>
+<text x="96" y="318" class="st">CPU · memory · load · filesystem</text>
+<text x="96" y="340" class="st">disk I/O · network · uptime</text>
+<rect x="78" y="376" width="270" height="148" rx="12" fill="#203a55" stroke="#42627f"/>
+<text x="96" y="405" class="ct">20 application hosts</text>
+<text x="96" y="433" class="st">MySQL · PostgreSQL · Nginx</text>
+<text x="96" y="457" class="st">Apache · Redis · MongoDB</text>
+<text x="96" y="481" class="st">RabbitMQ · Java JMX</text>
+<text x="96" y="506" class="muted">Official templates from Zabbix 8.0</text>
+
+<path d="M374 340 H445" class="line"/>
+<rect x="448" y="250" width="286" height="170" rx="18" fill="url(#zbx)" stroke="#ff6d73" stroke-width="1.5"/>
+<text x="591" y="291" text-anchor="middle" class="tag">MONITORING CONTROL PLANE</text>
+<text x="591" y="333" text-anchor="middle" class="h" style="font-size:25px">Zabbix Server</text>
+<text x="591" y="362" text-anchor="middle" class="st">8.0 LTS · checks · triggers · API</text>
+<text x="591" y="389" text-anchor="middle" class="st">Host groups · templates · alerting</text>
+
+<rect x="470" y="470" width="210" height="88" rx="14" fill="#203a55" stroke="#42627f"/>
+<text x="575" y="505" text-anchor="middle" class="ct">PostgreSQL 17</text>
+<text x="575" y="532" text-anchor="middle" class="st">Monitoring database</text>
+<path d="M575 420 V467" class="line"/>
+
+<rect x="470" y="142" width="210" height="76" rx="14" fill="#203a55" stroke="#42627f"/>
+<text x="575" y="175" text-anchor="middle" class="ct">Java Gateway</text>
+<text x="575" y="198" text-anchor="middle" class="st">JMX application checks</text>
+<path d="M575 250 V221" class="dash"/>
+
+<path d="M734 335 H812" class="line"/>
+<text x="774" y="318" text-anchor="middle" class="muted">Zabbix API</text>
+<rect x="815" y="204" width="330" height="270" rx="18" fill="#17283d" stroke="#38516e" stroke-width="2"/>
+<rect x="840" y="230" width="120" height="25" rx="12" fill="#a9571d"/><text x="900" y="247" text-anchor="middle" class="tag">VISUALIZATION</text>
+<rect x="840" y="278" width="280" height="72" rx="12" fill="url(#grf)"/>
+<text x="980" y="309" text-anchor="middle" class="h" style="font-size:24px">Grafana 13.3</text>
+<text x="980" y="333" text-anchor="middle" class="st">Zabbix data-source plugin</text>
+<rect x="840" y="374" width="130" height="72" rx="12" fill="#203a55" stroke="#42627f"/>
+<text x="905" y="402" text-anchor="middle" class="ct" style="font-size:15px">Infrastructure</text>
+<text x="905" y="424" text-anchor="middle" class="st">Overview</text>
+<rect x="990" y="374" width="130" height="72" rx="12" fill="#203a55" stroke="#42627f"/>
+<text x="1055" y="402" text-anchor="middle" class="ct" style="font-size:15px">Application</text>
+<text x="1055" y="424" text-anchor="middle" class="st">Overview</text>
+<text x="56" y="615" class="sub">Demo inventory uses reserved .test hostnames. Live metrics require reachable agents and service-specific configuration.</text>
+<text x="56" y="641" class="muted">Architecture overview · not a screenshot of a live 30-host deployment</text>
+</svg>
